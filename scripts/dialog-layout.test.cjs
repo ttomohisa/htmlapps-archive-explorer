@@ -200,7 +200,7 @@ test('native modal state locks both document scrolling roots', () => {
 test('Help scrolling is keyboard reachable and retains native dismissal controls', () => {
   assert.match(help, /<div class="dialog-body" tabindex="0"/);
   assert.match(help, /<h2 id="helpTitle"/);
-  assert.match(help, /<dialog id="helpDialog" aria-labelledby="helpTitle">/);
+  assert.match(help, /<dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">/);
   assert.equal((help.match(/data-dialog-close/g) || []).length, 1);
   assert.match(help, /data-i18n-aria="close"/);
   assert.ok(source.includes("$('#helpBtn').onclick=()=>$('#helpDialog').showModal()"));

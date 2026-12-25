@@ -149,7 +149,7 @@ Limits:
 - reduced-motion support
 - Japanese / English in one HTML
 - The language button shows the target as EN / JA, with a localized action label and tooltip.
-- The version badge uses `vMAJOR.MINOR.PATCH` and matches `app.config.json`.
+- Show the current version from `app.config.json` as `vMAJOR.MINOR.PATCH` in the desktop footer. Keep it available in Help at every width.
 - The privacy badge reads 完全ローカル処理 / Fully local processing.
 - Help, manifest export and password dialogs fit the current viewport; only their bodies scroll, keeping titles and action controls visible. The Help body is keyboard-focusable.
 - Native modal dialogs prevent background page scrolling and restore it when closed.
@@ -160,3 +160,11 @@ Limits:
 - Notes and duplicate candidates link back to the exact file in Explorer and clear conflicting filters so the target remains visible.
 - Selecting files or folders reveals a contextual extraction bar. A folder checkbox selects all recursively nested extractable file entries by unique entry ID, not pathname, and skips unsupported entries. Root-folder selection covers the archive; file-list folder checkboxes are available on mobile and tree checkboxes on desktop. The checkbox is mixed when some extractable descendants are selected and disabled when none can be extracted. Overlapping selections do not duplicate files; unchecking a folder deselects its extractable descendants. Folder-origin selections are exported as ZIP even if only one extractable file remains, preserving original relative archive paths. Empty directories are not exported.
 - File list headers sort name, size and compression ratio.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

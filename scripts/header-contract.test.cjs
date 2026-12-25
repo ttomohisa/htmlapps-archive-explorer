@@ -63,8 +63,14 @@ test('switching language preserves the selected archive and current exploration 
 test('initial header has the canonical semantic version and localized target label', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'app.config.json'), 'utf8'));
   assert.match(config.version, /^\d+\.\d+\.\d+$/);
-  const version = source.match(/class="version-badge">([^<]+)</);
-  assert.equal(version?.[1], `v${config.version}`);
+ {
+    const expected = /(?:^|[\\/])src[\\/]/.test(process.env.ARCHIVE_HEADER_SOURCE || 'src/index.template.html') ? '<!--BK:VERSION-->' : config.version;
+    assert.doesNotMatch(source, /<[^>]*\b(?:class="version(?:-badge)?"|id="versionBadge")/);
+    const footer = source.match(/<footer\b[^>]*data-bk-footer[\s\S]*?<\/footer>/)[0];
+    const about = source.match(/<details [^>]*data-bk-about[^>]*>[\s\S]*?<dd[^>]*>([^<]*(?:<!--BK:VERSION-->)?[^<]*)<\/dd>/);
+    assert.ok(footer.includes('v' + expected));
+    assert.equal(about[1].replace(/^v/, ''), expected);
+  }
   assert.match(source.match(/<button[^>]*id="langBtn"[^>]*>.*?<\/button>/)?.[0] || '', /id="langBtn"[^>]*aria-label="英語に切り替え"[^>]*title="英語に切り替え"[^>]*>EN<\/button>/);
   assert.match(source.match(/<span[^>]*data-i18n="localOnly"[^>]*>.*?<\/span>/)?.[0] || '', /data-i18n="localOnly">完全ローカル処理<\/span>/);
 });

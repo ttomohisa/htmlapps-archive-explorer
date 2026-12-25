@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.1.0 - 2026-11-15
 
 - Select folders recursively from the file list or desktop folder tree; show partial and unavailable states, deduplicate overlapping choices, and save folder-origin selections as ZIP even for a single remaining file.

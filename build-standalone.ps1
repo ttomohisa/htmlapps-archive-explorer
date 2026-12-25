@@ -17,6 +17,7 @@ if (-not (Test-Path $Dist)) {
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $Html = [System.IO.File]::ReadAllText($Source, [System.Text.Encoding]::UTF8)
+$Html = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $Html
 [System.IO.File]::WriteAllText($Readable, $Html, $Utf8NoBom)
 
 $HtmlBytes = $Utf8NoBom.GetBytes($Html)

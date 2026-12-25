@@ -40,7 +40,10 @@ if ($Errors.Count -eq 0) {
   if ($Text -match "__[A-Z0-9_]+__") { $Errors.Add("Unresolved build placeholder found.") }
 
   $DistText = [System.IO.File]::ReadAllText($Readable, [System.Text.Encoding]::UTF8)
-  if ($DistText -ne $Text) { $Errors.Add("dist/index.html is not synchronized with src/index.template.html. Run build-standalone.bat.") }
+  if ($DistText -notmatch 'data-built="(\d{4}-\d\d-\d\d \d\d:\d\d UTC)"') { throw 'Build timestamp is missing' }
+  $BuildTime = [DateTime]::ParseExact($Matches[1], "yyyy-MM-dd HH:mm 'UTC'", [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AssumeUniversal)
+  $Expanded = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $Text -Timestamp $BuildTime.ToUniversalTime().ToString('o')
+  if ($DistText -cne $Expanded) { $Errors.Add("dist/index.html is not synchronized with src/index.template.html. Run build-standalone.bat.") }
 }
 
 if ($Errors.Count -gt 0) {

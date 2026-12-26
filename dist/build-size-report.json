@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-25T17:07:31.4411901+09:00",
+  "generatedAt": "2026-12-26T11:02:02.1672254+09:00",
   "readable": {
     "path": "dist/index.html",
-    "bytes": 185409,
-    "mb": 0.177
+    "bytes": 184904,
+    "mb": 0.176
   },
   "selfExtract": {
     "path": "dist/index.self-extract.html",
-    "bytes": 69158,
+    "bytes": 69278,
     "mb": 0.066
   },
-  "gzipPayloadBytes": 51198
+  "gzipPayloadBytes": 51286
 }

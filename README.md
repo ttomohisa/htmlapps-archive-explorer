@@ -191,3 +191,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text. Pane separators report their current width. Status and pane controls follow language changes.
+
+## v1.1.2
+
+Folders and Inspector now have distinct names for assistive technology.

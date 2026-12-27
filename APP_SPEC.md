@@ -172,3 +172,7 @@ Limits:
 ## v1.1.1 — Interaction requirements
 
 Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text. Pane separators report their current width. Status and pane controls follow language changes.
+
+## v1.1.2 — Interaction requirements
+
+Folders and Inspector now have distinct names for assistive technology.

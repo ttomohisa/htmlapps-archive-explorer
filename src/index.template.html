@@ -238,10 +238,10 @@
 
     <section id="explorerView" class="view-panel">
       <div class="card explorer" id="explorer">
-        <aside class="pane folders-pane">
-          <div class="pane-head"><span class="pane-title" data-i18n="folders">フォルダ</span><div class="pane-head-actions"><button class="pane-toggle" id="collapseFolders" type="button" data-i18n-aria="collapseFolders" aria-label="フォルダを隠す"><svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <div role="group" class="pane folders-pane" aria-labelledby="foldersGroupTitle">
+          <div class="pane-head"><span class="pane-title" data-i18n="folders" id="foldersGroupTitle">フォルダ</span><div class="pane-head-actions"><button class="pane-toggle" id="collapseFolders" type="button" data-i18n-aria="collapseFolders" aria-label="フォルダを隠す"><svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
           <div class="folder-tree" id="folderTree"></div>
-        </aside>
+        </div>
         <div class="pane-resizer" id="leftResizer" role="separator" aria-valuemin="150" aria-valuemax="420" aria-valuenow="228" data-i18n-aria="folderWidth" aria-orientation="vertical" tabindex="0"></div>
         <section class="pane files-pane">
           <div class="pane-head">
@@ -280,16 +280,16 @@
           <div class="file-list" id="fileList" tabindex="0"></div>
         </section>
         <div class="pane-resizer" id="rightResizer" role="separator" aria-valuemin="150" aria-valuemax="420" aria-valuenow="330" data-i18n-aria="inspectorWidth" aria-orientation="vertical" tabindex="0"></div>
-        <aside class="pane inspector-pane">
+        <div role="group" class="pane inspector-pane" aria-labelledby="inspectorGroupTitle">
           <div class="pane-head">
             <button class="button small ghost hidden" id="backToFiles" type="button" data-i18n="back">戻る</button>
-            <span class="pane-title" data-i18n="inspector">Inspector</span>
+            <span class="pane-title" data-i18n="inspector" id="inspectorGroupTitle">Inspector</span>
             <div class="pane-head-actions"><button class="pane-toggle" id="collapseInspector" type="button" data-i18n-aria="collapseInspector" aria-label="Inspectorを隠す"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
           <div class="inspector" id="inspector">
             <div class="inspector-empty" data-i18n="selectFile">ファイルを選択すると、詳細とプレビューを表示します。</div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 

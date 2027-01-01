@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-default-language="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -230,7 +230,7 @@
       <button class="stat" id="statWarningsCard" type="button" style="text-align:left;cursor:pointer"><span class="stat-label" data-i18n="safety">注意点</span><span class="stat-value" id="statWarnings">0</span></button>
     </div>
 
-    <nav class="view-tabs" aria-label="Views">
+    <nav class="view-tabs" data-i18n-aria="views" aria-label="表示切り替え">
       <button class="tab-btn active" type="button" data-view="explorerView" data-i18n="explorer">エクスプローラー</button>
       <button class="tab-btn" type="button" data-view="analysisView" data-i18n="analysis">分析</button>
       <button class="tab-btn" type="button" data-view="safetyView"><span data-i18n="safety">注意点</span> <span id="warningBadge"></span></button>
@@ -248,9 +248,9 @@
             <button class="pane-toggle hidden" id="showFolders" type="button" data-i18n-aria="showFolders" aria-label="フォルダを表示"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7h6l2 2h9v10h-17z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
             <div class="searchbox">
               <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="ファイル名 / *.png / >10MB / ext:js">
+              <input id="searchInput" type="search" data-i18n-aria="search" aria-label="ファイルを検索" data-i18n-placeholder="searchHint" placeholder="ファイル名 / *.png / >10MB / ext:js">
             </div>
-            <select id="typeFilter" class="filter-select" aria-label="Type filter">
+            <select id="typeFilter" class="filter-select" data-i18n-aria="typeFilter" aria-label="ファイルの種類で絞り込み">
               <option value="all" data-i18n="allTypes">すべて</option>
               <option value="image" data-i18n="images">画像</option>
               <option value="text" data-i18n="text">テキスト</option>
@@ -323,7 +323,7 @@
 
 <footer data-bk-footer>
     <div class="footer-inner">
-      <div class="footer-meta"><span>v1.1.2</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
+      <div class="footer-meta"><span>v1.1.3</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-archive-explorer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
     </div>
   </footer>
@@ -340,14 +340,14 @@
   <div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" type="button" data-dialog-close data-i18n-aria="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="dialog-body" tabindex="0">
     <h3 data-i18n="helpHowTitle">基本操作</h3>
-    <p data-i18n="helpHow">ZIP / TAR / GZIP / TAR.GZ を選ぶと、フォルダへ展開せずに一覧・容量・圧縮率を確認できます。ファイルを選ぶと内容を必要な分だけメモリ上で展開してプレビューします。</p>
+    <p data-i18n="helpHow">対応アーカイブをフォルダへ展開せずに一覧・容量・圧縮率を確認できます。アーカイブごとに取り出し可能範囲を表示します。未知のバイナリは先頭4KiBをHexで確認できます。検索は *.png / >10MB / ext:js に対応します。検索のサイズ条件と絞り込みの最小・最大サイズは同時に適用され、境界のサイズも含みます。結果が0件のときは「検索と絞り込みをクリア」で、現在のフォルダ・並び順・ファイル選択を保って条件を解除できます。</p>
     <p data-i18n="helpFolderSelection">フォルダのチェックを入れると、配下の取り出し可能なファイルをまとめて選択できます。フォルダから選んだファイルはZIPにまとめて保存します。未対応ファイルや空フォルダは含まれません。</p>
     <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
     <p data-i18n="helpPrivacy">選択したファイルはサーバーへ送信しません。解析・プレビュー・保存処理はブラウザ内だけで行います。</p>
     <h3 data-i18n="helpNotesTitle">注意事項</h3>
     <ul>
       <li data-i18n="helpNote1">ZIPはStored / Deflateと従来方式（ZipCrypto）の暗号化ZIPに対応します。パスワードは必要な操作時にだけ入力し、保存しません。AES暗号化ZIP、Deflate64、ZIP64の一部は開けない場合があります。</li>
-      <li data-i18n="helpNote2">CAB / ISO / LZH、RAR5（無圧縮）、LZMA形式の7zに対応します。圧縮RAR/LZH/CABやLZMA2など一部7zは取り出せない場合があります。</li>
+      <li data-i18n="helpNote2">CAB / ISO / LZH、暗号化されていない無圧縮のRAR5、LZMA形式の7zに対応します。圧縮RAR/LZH/CABやLZMA2など一部7zは取り出せない場合があります。</li>
       <li data-i18n="helpNote3">巨大なTAR.GZやsolid 7zは、解析・取り出し時に大きなデータをメモリ上へ展開するため、端末メモリを多く使用する場合があります。</li>
       <li data-i18n="helpNote4">「注意点」は危険性を断定するものではありません。内容確認の目安として利用してください。</li>
     </ul>
@@ -358,9 +358,9 @@
           <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <dl class="about-list">
-          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd>1.1.2</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd>1.1.3</dd></div>
           <div class="about-row"><dt><span data-bk-ja>本体ライセンス</span><span data-bk-en>App license</span></dt><dd>MIT License</dd></div>
-          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2026-12-27 13:43 UTC</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2027-01-01 07:03 UTC</dd></div>
         </dl>
         <details class="license-details" data-bk-license>
           <summary><span data-bk-ja>ライセンス全文</span><span data-bk-en>Full license text</span></summary>
@@ -386,9 +386,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Archive Explorer" data-version="1.1.2" data-built="2026-12-27 13:43 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Archive Explorer" data-version="1.1.3" data-built="2027-01-01 07:03 UTC" data-revision="4bd6184a198246599b95192c0c3d0ea8436af30e" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
-          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-archive-explorer" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-archive-explorer</a></div>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-archive-explorer/tree/4bd6184a198246599b95192c0c3d0ea8436af30e" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-archive-explorer/tree/4bd6184a198246599b95192c0c3d0ea8436af30e</a></div>
           <div class="bk-actions">
             <button type="button" data-bk-copy>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
@@ -404,7 +404,7 @@ SOFTWARE.</pre>
 
 ## LZMA-JS
 
-Archive Explorer v1.3 embeds the decompression-only build of **LZMA-JS** for LZMA-compressed 7z streams.
+Archive Explorer embeds the decompression-only build of **LZMA-JS** for LZMA-compressed 7z streams.
 
 - Project: LZMA-JS
 - Package: `lzma` 2.3.2
@@ -445,8 +445,8 @@ ZIP, RAR5, TAR, GZIP, CAB, ISO 9660 and LZH parsing logic is application code in
 </dialog>
 <!-- APP:HELP:END -->
 
-<dialog id="exportDialog">
-  <div class="dialog-head"><h2 id="exportDialogTitle">一覧を書き出す</h2><button class="header-icon-button" type="button" data-export-close>✕</button></div>
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+  <div class="dialog-head"><h2 id="exportDialogTitle" data-i18n="exportList">一覧を書き出す</h2><button class="header-icon-button" type="button" data-export-close data-i18n-aria="close" aria-label="閉じる">✕</button></div>
   <div class="dialog-body">
     <label class="field-label" for="exportName" data-i18n="filename">ファイル名</label>
     <div class="filename-control"><input id="exportName" value="archive-list"><span id="exportExt">.json</span></div>
@@ -459,9 +459,9 @@ ZIP, RAR5, TAR, GZIP, CAB, ISO 9660 and LZH parsing logic is application code in
   <div class="dialog-actions"><button class="button" type="button" data-export-close data-i18n="cancel">キャンセル</button><button class="button primary" id="doExport" type="button" data-i18n="export">書き出す</button></div>
 </dialog>
 
-<dialog id="passwordDialog">
+<dialog id="passwordDialog" aria-labelledby="passwordTitle">
   <form id="passwordForm" method="dialog">
-    <div class="dialog-head"><h2 data-i18n="passwordTitle">パスワードが必要です</h2><button class="header-icon-button" id="passwordClose" type="button" aria-label="Close">✕</button></div>
+    <div class="dialog-head"><h2 id="passwordTitle" data-i18n="passwordTitle">パスワードが必要です</h2><button class="header-icon-button" id="passwordClose" type="button" data-i18n-aria="close" aria-label="閉じる">✕</button></div>
     <div class="dialog-body">
       <div class="password-target" id="passwordTarget"></div>
       <label class="field-label" for="archivePassword" data-i18n="passwordLabel">パスワード</label>
@@ -486,11 +486,11 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
       brandMeta:'圧縮ファイルの内容確認と取り出し',heroTitle:'圧縮ファイルの中身を確認',heroDesc:'ZIPや7zなどのファイル名・容量を確認し、必要なファイルだけ取り出せます。',
       languageTarget:'英語に切り替え',localOnly:'完全ローカル処理',dropTitle:'アーカイブをここにドロップ',dropDesc:'またはファイルを選択してください。',pickFile:'ファイルを選択',
       formats:'対応: ZIP / 7z / RAR5 / TAR / GZIP / TAR.GZ / TGZ / CAB / ISO / LZH',exportList:'一覧を書き出す',openAnother:'別のファイルを開く',files:'ファイル',folders:'フォルダ',packed:'圧縮後',unpacked:'展開後',saved:'削減',
-      explorer:'エクスプローラー',analysis:'分析',safety:'注意点',search:'ファイルを検索',allTypes:'すべて',images:'画像',text:'テキスト',code:'コード',archives:'アーカイブ',other:'その他',
+      explorer:'エクスプローラー',analysis:'分析',safety:'注意点',views:'表示切り替え',search:'ファイルを検索',typeFilter:'ファイルの種類で絞り込み',allTypes:'すべて',images:'画像',text:'テキスト',code:'コード',archives:'アーカイブ',other:'その他',
       inspector:'Inspector',selectFile:'ファイルを選択すると、詳細とプレビューを表示します。',back:'戻る',largestFolders:'容量を使っている場所',fileTypes:'ファイル種別',archiveMap:'Archive Map',duplicates:'重複候補',
       browse:'見る',saveSelected:'保存',footer:'書庫の展開はブラウザー内で完結',helpTitle:'使い方と注意事項',helpHowTitle:'基本操作',helpHow:'対応アーカイブをフォルダへ展開せずに一覧・容量・圧縮率を確認できます。アーカイブごとに取り出し可能範囲を表示します。未知のバイナリは先頭4KiBをHexで確認できます。検索は *.png / >10MB / ext:js に対応します。検索のサイズ条件と絞り込みの最小・最大サイズは同時に適用され、境界のサイズも含みます。結果が0件のときは「検索と絞り込みをクリア」で、現在のフォルダ・並び順・ファイル選択を保って条件を解除できます。',
       helpFolderSelection:'フォルダのチェックを入れると、配下の取り出し可能なファイルをまとめて選択できます。フォルダから選んだファイルはZIPにまとめて保存します。未対応ファイルや空フォルダは含まれません。',helpPrivacyTitle:'プライバシー',helpPrivacy:'選択したファイルはサーバーへ送信しません。解析・プレビュー・保存処理はブラウザ内だけで行います。入力したアーカイブパスワードも保存せず、現在のアーカイブを閉じると破棄します。',helpNotesTitle:'注意事項',
-      helpNote1:'ZIPはStored / Deflateと従来方式（ZipCrypto）の暗号化ZIPに対応します。パスワードは必要な操作の直前にだけ入力し、アーカイブを閉じるまでメモリ上だけに保持します。AES暗号化ZIP、Deflate64、ZIP64の一部は開けない場合があります。',helpNote2:'CAB / ISO / LZH、RAR5（無圧縮）、LZMA形式の7zに対応します。圧縮RAR/LZH/CABやLZMA2など一部7zは取り出せない場合があります。',helpNote3:'巨大なTAR.GZやsolid 7zは、解析・取り出し時に大きなデータをメモリ上へ展開するため、端末メモリを多く使用する場合があります。',helpNote4:'「注意点」は危険性を断定するものではありません。内容確認の目安として利用してください。',
+      helpNote1:'ZIPはStored / Deflateと従来方式（ZipCrypto）の暗号化ZIPに対応します。パスワードは必要な操作の直前にだけ入力し、アーカイブを閉じるまでメモリ上だけに保持します。AES暗号化ZIP、Deflate64、ZIP64の一部は開けない場合があります。',helpNote2:'CAB / ISO / LZH、暗号化されていない無圧縮のRAR5、LZMA形式の7zに対応します。圧縮RAR/LZH/CABやLZMA2など一部7zは取り出せない場合があります。',helpNote3:'巨大なTAR.GZやsolid 7zは、解析・取り出し時に大きなデータをメモリ上へ展開するため、端末メモリを多く使用する場合があります。',helpNote4:'「注意点」は危険性を断定するものではありません。内容確認の目安として利用してください。',
       close:'閉じる',filename:'ファイル名',cancel:'キャンセル',export:'書き出す',root:'ルート',emptyFolder:'このフォルダには表示できる項目がありません。',extract:'取り出す',preview:'プレビュー',
       path:'パス',size:'展開後サイズ',compressedSize:'圧縮後サイズ',ratio:'圧縮率',method:'圧縮方式',modified:'更新日時',crc:'CRC32',encrypted:'暗号化',yes:'あり',no:'なし',
       noPreview:'このファイル形式はプレビューしません。必要な場合は取り出して確認してください。',tooLargePreview:'プレビューには大きすぎるため表示を省略しました。',previewFailed:'プレビューできませんでした。',
@@ -512,11 +512,11 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
       brandMeta:'Browse and extract archive files',heroTitle:"See what's inside an archive",heroDesc:'Browse files and sizes in ZIP, 7z and other supported archives, then extract the files you need.',
       languageTarget:'Switch to Japanese',localOnly:'Fully local processing',dropTitle:'Drop an archive here',dropDesc:'Or choose a file.',pickFile:'Choose file',
       formats:'Supports: ZIP / 7z / RAR5 / TAR / GZIP / TAR.GZ / TGZ / CAB / ISO / LZH',exportList:'Export list',openAnother:'Open another',files:'Files',folders:'Folders',packed:'Packed',unpacked:'Unpacked',saved:'Saved',
-      explorer:'Explorer',analysis:'Analysis',safety:'Notes',search:'Search files',allTypes:'All',images:'Images',text:'Text',code:'Code',archives:'Archives',other:'Other',
+      explorer:'Explorer',analysis:'Analysis',safety:'Notes',views:'Views',search:'Search files',typeFilter:'Type filter',allTypes:'All',images:'Images',text:'Text',code:'Code',archives:'Archives',other:'Other',
       inspector:'Inspector',selectFile:'Select a file to see details and preview.',back:'Back',largestFolders:'Largest areas',fileTypes:'File types',archiveMap:'Archive Map',duplicates:'Duplicate candidates',
       browse:'Browse',saveSelected:'Save',footer:'Archive extraction stays in the browser',helpTitle:'How to use & notes',helpHowTitle:'Basics',helpHow:'Inspect supported archives without extracting to a folder. Archive-level capability shows what can be extracted, and unknown binaries get a 4 KiB Hex preview. Search supports *.png / >10MB / ext:js. Search size shortcuts and minimum/maximum size filters apply together, including boundary sizes. With no matches, use Clear search and filters to reset conditions while keeping the current folder, sort order, and selected files.',
       helpFolderSelection:'Check a folder to select all extractable files beneath it. Folder selections are saved as a ZIP. Unsupported files and empty folders are not included.',helpPrivacyTitle:'Privacy',helpPrivacy:'Selected files are not uploaded. Analysis, preview and export are performed only in this browser. Archive passwords are never saved and are discarded when the current archive is closed.',helpNotesTitle:'Notes',
-      helpNote1:'ZIP supports Stored / Deflate and traditional ZipCrypto encryption. A password is requested only when needed and kept only in memory until the archive is closed. AES-encrypted ZIP, Deflate64 and some ZIP64 archives may not extract.',helpNote2:'CAB / ISO / LZH, stored RAR5, and LZMA-based 7z are supported. Some 7z methods such as LZMA2 and compressed RAR/LZH/CAB entries may not extract.',helpNote3:'Large TAR.GZ and solid 7z archives can expand large data in memory while listing or extracting entries.',helpNote4:'Safety notes are heuristics, not a guarantee that a file is safe or unsafe.',
+      helpNote1:'ZIP supports Stored / Deflate and traditional ZipCrypto encryption. A password is requested only when needed and kept only in memory until the archive is closed. AES-encrypted ZIP, Deflate64 and some ZIP64 archives may not extract.',helpNote2:'CAB / ISO / LZH, unencrypted stored RAR5 entries, and LZMA-based 7z are supported. Some 7z methods such as LZMA2 and compressed RAR/LZH/CAB entries may not extract.',helpNote3:'Large TAR.GZ and solid 7z archives can expand large data in memory while listing or extracting entries.',helpNote4:'Safety notes are heuristics, not a guarantee that a file is safe or unsafe.',
       close:'Close',filename:'File name',cancel:'Cancel',export:'Export',root:'Root',emptyFolder:'No matching items in this folder.',extract:'Extract',preview:'Preview',
       path:'Path',size:'Unpacked size',compressedSize:'Packed size',ratio:'Compression',method:'Method',modified:'Modified',crc:'CRC32',encrypted:'Encrypted',yes:'Yes',no:'No',
       noPreview:'Preview is not available for this file type. Extract it if you need to inspect it.',tooLargePreview:'Preview skipped because this file is too large.',previewFailed:'Could not preview this file.',
@@ -530,7 +530,7 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
       warnBomb:'Extreme compression ratio',warnBombDesc:'Some entries expand dramatically compared with their packed size and may consume excessive memory or storage.',
       warnEncrypted:'Encrypted files',warnEncryptedDesc:'Encrypted entries are present. Supported encryption prompts for a password only when an operation needs file contents. Passwords are never saved.',
       warnNested:'Nested archives',warnNestedDesc:'The archive contains other archive files.',
-      warnUnsupported:'Unsupported compression',warnUnsupportedDesc:'The list is readable, but some ZIP entries use compression methods this browser build cannot extract.',
+      warnUnsupported:'Unsupported compression',warnUnsupportedDesc:'Some entries use compression methods this browser cannot extract.',
       unsupportedFormat:'This format is not supported yet. Supported: ZIP / TAR / GZIP / TAR.GZ / CAB / ISO / LZH / stored RAR5 / LZMA 7z.',invalidArchive:'Could not parse this archive. It may be damaged or use an unsupported format.',encryptedArchiveUnsupported:'This archive is encrypted with a method that is not supported yet.',
       unsupportedZip64:'Large ZIP64 entries are not fully supported in this release.',backFiles:'Back to files',backArchive:'Parent archive',folderLabel:'Folder',filter:'Filter',minSize:'Minimum size',maxSize:'Maximum size',encryptedOnly:'Encrypted only',warningOnly:'With notes only',clearFilters:'Clear filters',clearSearchAndFilters:'Clear search and filters',extractSelected:'Extract selected',clearSelection:'Clear',name:'Name',sizeShort:'Size',ratioShort:'Ratio',details:'Details',notes:'Notes',openNested:'Open as archive',noFileNotes:'No file-specific notes.',collapseFolders:'Hide folders',showFolders:'Show folders',collapseInspector:'Hide inspector',showInspector:'Show inspector',folderWidth:'Folders pane width',inspectorWidth:'Inspector width',up:'Up',phaseDetect:'Detecting format…',phaseList:'Reading file list…',phaseAnalyze:'Analyzing structure and notes…',phaseReady:'Ready',searchHint:'Name / *.png / >10MB / ext:js',capAll:'All files extractable',capPartial:(ok,total)=>`${ok}/${total} files extractable`,capListOnly:'List only',capUnsupported:n=>`${n} unsupported`,capEncrypted:n=>`${n} encrypted`,capPassword:n=>`${n} need password`,capUnlocked:n=>`${n} unlocked`,capEncryptedUnsupported:n=>`${n} unsupported encryption`,entryUnsupported:'Unsupported',entryEncrypted:'Encrypted',entryPassword:'Password required',entryUnlocked:'Unlocked',entryEncryptionUnsupported:'Encryption unsupported',cannotExtract:'Cannot extract',cannotExtractMethod:'This compression method is not supported for extraction.',cannotExtractEncrypted:'This encryption method is not supported.',passwordTitle:'Password required',passwordLabel:'Password',passwordPrivacy:'The password is kept only in memory while this archive is open and is never saved.',passwordFor:n=>`Enter the password to open ${n}.`,unlock:'Unlock',showPassword:'Show password',hidePassword:'Hide password',wrongPassword:'That password is incorrect. Try again.',passwordCancelled:'Password entry was cancelled.',encryptionScheme:'Encryption',passwordMemory:'Password retention',memoryOnly:'Until this archive is closed (never saved)',zipCrypto:'Traditional (ZipCrypto)',aesUnsupported:'AES-encrypted ZIP is not supported yet.',hexPreview:'Hex preview',hexShowing:n=>`First ${n} bytes`,detectedType:'Detected',extractability:'Extraction',available:'Available',unavailable:'Unavailable',unknownBinary:'Unknown binary',hexTooLarge:'This compression method requires full decompression even for a prefix, so Hex preview is skipped for this very large file.'
     }
@@ -538,7 +538,12 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
 
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
-  const state = {lang:'ja',file:null,type:'',entries:[],cwd:'',active:null,selected:new Set(),selectedFolders:new Set(),expandedFolders:new Set(['']),previewUrl:null,search:'',typeFilter:'all',warnings:[],duplicates:[],generation:0,exportFormat:'json',sortKey:'name',sortDir:'asc',keyboardPath:null,inspectorTab:'preview',filterMin:'',filterMax:'',encryptedOnly:false,warningOnly:false,archiveStack:[],analysisPath:'',phase:'',leftCollapsed:false,rightCollapsed:false,virtualItems:[],virtualSearching:false,virtualized:false,listContextKey:'',virtualStart:-1,archivePassword:null,passwordPending:null,passwordEntry:null,_passwordResolve:null};
+  function initialLanguage(){
+    const configured=document.documentElement.dataset.defaultLanguage;
+    if(configured==='ja'||configured==='en')return configured;
+    return /^ja(?:-|$)/i.test(navigator.language)?'ja':'en'
+  }
+  const state = {lang:initialLanguage(),file:null,type:'',entries:[],cwd:'',active:null,selected:new Set(),selectedFolders:new Set(),expandedFolders:new Set(['']),previewUrl:null,search:'',typeFilter:'all',warnings:[],duplicates:[],generation:0,exportFormat:'json',sortKey:'name',sortDir:'asc',keyboardPath:null,inspectorTab:'preview',filterMin:'',filterMax:'',encryptedOnly:false,warningOnly:false,archiveStack:[],analysisPath:'',phase:'',leftCollapsed:false,rightCollapsed:false,virtualItems:[],virtualSearching:false,virtualized:false,listContextKey:'',virtualStart:-1,archivePassword:null,passwordPending:null,passwordEntry:null,_passwordResolve:null};
   const UTF8 = new TextDecoder('utf-8',{fatal:false});
   let UTF8_FATAL;try{UTF8_FATAL=new TextDecoder('utf-8',{fatal:true})}catch{UTF8_FATAL=UTF8}
   let ANSI; try{ANSI=new TextDecoder('windows-1252')}catch{ANSI=UTF8}
@@ -547,7 +552,8 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
   function applyI18n(){
     document.documentElement.lang=state.lang;
     $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(I[state.lang][k]!==undefined)el.textContent=t(k)});
-    $$('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));$$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));if($('#searchInput'))$('#searchInput').placeholder=t('searchHint');
+    $$('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+    $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
     $('#langBtn').textContent=state.lang==='ja'?'EN':'JA';
     $('#langBtn').setAttribute('aria-label',t('languageTarget'));
     $('#langBtn').title=t('languageTarget');
@@ -585,7 +591,7 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
     const e=extOf(p);
     if(['png','jpg','jpeg','gif','webp','bmp','avif','ico'].includes(e))return'image';
     if(['txt','md','markdown','csv','tsv','json','xml','yaml','yml','ini','log','toml','properties'].includes(e))return'text';
-    if(['js','mjs','cjs','ts','tsx','jsx','html','htm','css','scss','less','py','rb','php','java','kt','kts','c','h','cpp','hpp','cs','go','rs','sh','bash','zsh','ps1','bat','cmd','sql','vue','svelte'].includes(e))return'code';
+    if(['js','mjs','cjs','ts','tsx','jsx','html','htm','svg','css','scss','less','py','rb','php','java','kt','kts','c','h','cpp','hpp','cs','go','rs','sh','bash','zsh','ps1','bat','cmd','sql','vue','svelte'].includes(e))return'code';
     if(['zip','7z','rar','tar','gz','tgz','bz2','xz','cab','iso','lzh','lha','jar','war','apk','epub'].includes(e))return'archive';
     if(e==='pdf')return'pdf';
     return'other';
@@ -763,7 +769,6 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
   }
 
   function decodeBytes(bytes){try{return UTF8_FATAL.decode(bytes)}catch{}try{return new TextDecoder('shift-jis').decode(bytes)}catch{}return ANSI.decode(bytes)}
-  function readVint(bytes,pos){let value=0,shift=0;for(let i=0;i<10;i++){if(pos>=bytes.length)throw new Error('Invalid variable integer');const b=bytes[pos++];value+=(b&0x7f)*Math.pow(2,shift);if(!(b&0x80))return[value,pos];shift+=7}throw new Error('Variable integer too large')}
   function fileDateFromDos(date,time){return dosDate(time,date)}
   async function parseCab(file,gen){
     const buf=await file.arrayBuffer();if(gen!==state.generation)throw new Error('stale');const u=new Uint8Array(buf),v=new DataView(buf);
@@ -788,9 +793,85 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
     while(p<u.length&&u[p]){if(++count>100000)throw new Error('Too many LZH entries');const hs=u[p];if(hs<22||p+2+hs>u.length)break;const method=String.fromCharCode(...u.slice(p+2,p+7)),packed=readU32(v,p+7),size=readU32(v,p+11),level=u[p+20];if(level!==0)throw new Error('Unsupported LZH header level');const nl=u[p+21],nameStart=p+22;if(nameStart+nl>p+2+hs)throw new Error('Invalid LZH name');const path=cleanPath(decodeBytes(u.slice(nameStart,nameStart+nl))),dataOffset=p+2+hs;const unsupported=method!=='-lh0-';const e={path,name:basename(path),dir:false,size,compressedSize:packed,method,modified:null,crc32:null,encrypted:false,source:'lzh',unsupported,lzhBuffer:buf,dataOffset};e.getDataRange=async(start=0,end=e.size)=>{if(e.unsupported)throw new Error('Unsupported LZH compression');return new Uint8Array(e.lzhBuffer.slice(e.dataOffset+start,e.dataOffset+Math.min(end,e.compressedSize)))};e.getData=async()=>e.getDataRange(0,e.size);if(path)entries.push(e);p=dataOffset+packed}
     return entries
   }
+  function readVint(bytes,pos,end=bytes.length){
+    let value=0;
+    for(let i=0;i<10;i++){
+      if(pos>=end)throw new Error('Invalid variable integer');
+      const b=bytes[pos++];
+      value+=(b&0x7f)*2**(7*i);
+      if(!Number.isSafeInteger(value))throw new Error('Variable integer too large');
+      if(!(b&0x80))return [value,pos];
+    }
+    throw new Error('Variable integer too large')
+  }
+  function rarFileEncrypted(bytes,pos,end){
+    // Each record size counts the type and its payload, excluding the size itself.
+    let encrypted=false;
+    while(pos<end){
+      const [size,start]=readVint(bytes,pos,end);
+      const next=start+size;
+      if(!size||next>end)throw new Error('Invalid RAR extra record');
+      const [type]=readVint(bytes,start,next);
+      if(type===0x01)encrypted=true;
+      pos=next;
+    }
+    return encrypted
+  }
   async function parseRar(file,gen){
-    const buf=await file.arrayBuffer();if(gen!==state.generation)throw new Error('stale');const u=new Uint8Array(buf),v=new DataView(buf);if(u.length<8||String.fromCharCode(...u.slice(0,4))!=='Rar!')throw new Error('Invalid RAR');if(!(u[6]===1&&u[7]===0))throw new Error('Unsupported RAR version');let p=8;const entries=[];
-    while(p<u.length){if(p+5>u.length)break;const blockStart=p;p+=4;let r=readVint(u,p),headerSize=r[0];p=r[1];const headerStart=p;r=readVint(u,p);const type=r[0];p=r[1];r=readVint(u,p);const flags=r[0];p=r[1];let extraSize=0,dataSize=0;if(flags&1){r=readVint(u,p);extraSize=r[0];p=r[1]}if(flags&2){r=readVint(u,p);dataSize=r[0];p=r[1]}const headerEnd=headerStart+headerSize;if(headerEnd>u.length)throw new Error('Invalid RAR header');if(type===2){r=readVint(u,p);const fileFlags=r[0];p=r[1];r=readVint(u,p);const size=r[0];p=r[1];r=readVint(u,p);const attrs=r[0];p=r[1];let modified=null,crc=null;if(fileFlags&2){if(p+4>headerEnd)throw new Error('Invalid RAR time');modified=new Date(readU32(v,p)*1000);p+=4}if(fileFlags&4){crc=readU32(v,p);p+=4}r=readVint(u,p);const compInfo=r[0];p=r[1];r=readVint(u,p);p=r[1];r=readVint(u,p);const nl=r[0];p=r[1];if(p+nl>headerEnd)throw new Error('Invalid RAR name');const path=cleanPath(UTF8.decode(u.slice(p,p+nl)));p+=nl;const method=Math.floor(compInfo/128)&7,dir=!!(fileFlags&1),unsupported=!dir&&method!==0;const e={path,name:basename(path),dir,size:dir?0:size,compressedSize:dir?0:dataSize,method,modified,crc32:crc,encrypted:false,source:'rar',unsupported,rarBuffer:buf,dataOffset:headerEnd};e.getDataRange=async(start=0,end=e.size)=>{if(e.unsupported)throw new Error('Unsupported RAR compression');return new Uint8Array(e.rarBuffer.slice(e.dataOffset+start,e.dataOffset+Math.min(end,e.compressedSize)))};e.getData=async()=>e.getDataRange(0,e.size);if(path)entries.push(e)}p=headerEnd+dataSize;if(type===5)break;if(p<=blockStart)throw new Error('Invalid RAR block')}
+    const buf=await file.arrayBuffer();
+    if(gen!==state.generation)throw new Error('stale');
+    const u=new Uint8Array(buf),v=new DataView(buf),entries=[];
+    if(u.length<8||String.fromCharCode(...u.slice(0,4))!=='Rar!'||u[4]!==0x1a||u[5]!==7)throw new Error('Invalid RAR');
+    if(u[6]!==1||u[7]!==0)throw new Error('Unsupported RAR version');
+    let p=8;
+    while(p<u.length){
+      const [headerSize,headerStart]=readVint(u,p+4); // Skip header CRC32.
+      const headerEnd=headerStart+headerSize;
+      if(headerEnd>u.length)throw new Error('Invalid RAR header');
+      p=headerStart;
+      let fieldsEnd=headerEnd;
+      function read(){
+        const [value,next]=readVint(u,p,fieldsEnd);
+        p=next;
+        return value
+      }
+      function read32(){
+        if(p+4>fieldsEnd)throw new Error('Invalid RAR file header');
+        const value=readU32(v,p);
+        p+=4;
+        return value
+      }
+      const type=read(),flags=read();
+      if(type===4)throw unsupportedEncryptionError(); // Subsequent headers are encrypted.
+      const extraSize=flags&1?read():0,dataSize=flags&2?read():0;
+      fieldsEnd=headerEnd-extraSize;
+      if(fieldsEnd<p||headerEnd+dataSize>u.length)throw new Error('Invalid RAR block');
+      if(type===2){
+        const fileFlags=read(),size=read();
+        read(); // File attributes.
+        const modified=fileFlags&2?new Date(read32()*1000):null;
+        const crc=fileFlags&4?read32():null;
+        const compInfo=read();
+        read(); // Host OS.
+        const nameLength=read();
+        if(p+nameLength>fieldsEnd)throw new Error('Invalid RAR name');
+        const path=cleanPath(UTF8.decode(u.subarray(p,p+nameLength)));
+        const encrypted=rarFileEncrypted(u,fieldsEnd,headerEnd);
+        const method=(compInfo>>>7)&7,dir=!!(fileFlags&1);
+        const e={path,name:basename(path),dir,size:dir?0:size,compressedSize:dir?0:dataSize,method,modified,crc32:crc,
+          encrypted,passwordSupported:false,encryptionScheme:encrypted?'RAR5':null,source:'rar',
+          unsupported:!dir&&(encrypted||method!==0),rarBuffer:buf,dataOffset:headerEnd};
+        e.getDataRange=async(start=0,end=e.size)=>{
+          if(e.encrypted)throw unsupportedEncryptionError();
+          if(e.unsupported)throw new Error('Unsupported RAR compression');
+          return new Uint8Array(e.rarBuffer.slice(e.dataOffset+start,e.dataOffset+Math.min(end,e.compressedSize)))
+        };
+        e.getData=async()=>e.getDataRange(0,e.size);
+        if(path)entries.push(e);
+      }
+      p=headerEnd+dataSize;
+      if(type===5)break;
+    }
     return entries
   }
 
@@ -989,7 +1070,7 @@ var e=function(){"use strict";function r(e,r){postMessage({action:nr,cbn:r,resul
     const exec=files.filter(e=>/\.(exe|dll|scr|com|msi|bat|cmd|ps1|vbs|js|jse|wsf|hta|lnk)$/i.test(e.name));
     const dbl=files.filter(e=>/\.(pdf|jpg|jpeg|png|gif|doc|docx|xls|xlsx|ppt|pptx|txt|zip)\.(exe|scr|com|bat|cmd|ps1|vbs|js|lnk)$/i.test(e.name));
     const bomb=files.filter(e=>e.compressedSize>0&&e.size>10*1024*1024&&e.size/e.compressedSize>500);
-    const enc=files.filter(e=>e.encrypted),nested=files.filter(e=>classify(e.path)==='archive'),unsup=files.filter(e=>e.unsupported);
+    const enc=files.filter(e=>e.encrypted),nested=files.filter(e=>classify(e.path)==='archive'),unsup=files.filter(e=>e.unsupported&&!e.encrypted);
     const add=(kind,arr,tone='warning')=>{if(arr.length)list.push({kind,arr,tone})};
     add('Traversal',trav,'danger');add('DoubleExt',dbl,'danger');add('Bomb',bomb,'danger');add('Executable',exec);add('Encrypted',enc);add('Unsupported',unsup);add('Nested',nested);
     return list

@@ -343,10 +343,10 @@
     <p data-i18n="helpHow">対応アーカイブをフォルダへ展開せずに一覧・容量・圧縮率を確認できます。アーカイブごとに取り出し可能範囲を表示します。未知のバイナリは先頭4KiBをHexで確認できます。検索は *.png / >10MB / ext:js に対応します。検索のサイズ条件と絞り込みの最小・最大サイズは同時に適用され、境界のサイズも含みます。結果が0件のときは「検索と絞り込みをクリア」で、現在のフォルダ・並び順・ファイル選択を保って条件を解除できます。</p>
     <p data-i18n="helpFolderSelection">フォルダのチェックを入れると、配下の取り出し可能なファイルをまとめて選択できます。フォルダから選んだファイルはZIPにまとめて保存します。未対応ファイルや空フォルダは含まれません。</p>
     <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
-    <p data-i18n="helpPrivacy">選択したファイルはサーバーへ送信しません。解析・プレビュー・保存処理はブラウザ内だけで行います。</p>
+    <p data-i18n="helpPrivacy">選択したファイルはサーバーへ送信しません。解析・プレビュー・保存処理はブラウザ内だけで行います。入力したアーカイブパスワードも保存せず、現在のアーカイブを閉じると破棄します。</p>
     <h3 data-i18n="helpNotesTitle">注意事項</h3>
     <ul>
-      <li data-i18n="helpNote1">ZIPはStored / Deflateと従来方式（ZipCrypto）の暗号化ZIPに対応します。パスワードは必要な操作時にだけ入力し、保存しません。AES暗号化ZIP、Deflate64、ZIP64の一部は開けない場合があります。</li>
+      <li data-i18n="helpNote1">ZIPはStored / Deflateと従来方式（ZipCrypto）の暗号化ZIPに対応します。パスワードは必要な操作の直前にだけ入力し、アーカイブを閉じるまでメモリ上だけに保持します。AES暗号化ZIP、Deflate64、ZIP64の一部は開けない場合があります。</li>
       <li data-i18n="helpNote2">CAB / ISO / LZH、暗号化されていない無圧縮のRAR5、LZMA形式の7zに対応します。圧縮RAR/LZH/CABやLZMA2など一部7zは取り出せない場合があります。</li>
       <li data-i18n="helpNote3">巨大なTAR.GZやsolid 7zは、解析・取り出し時に大きなデータをメモリ上へ展開するため、端末メモリを多く使用する場合があります。</li>
       <li data-i18n="helpNote4">「注意点」は危険性を断定するものではありません。内容確認の目安として利用してください。</li>
@@ -360,7 +360,7 @@
         <dl class="about-list">
           <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd>1.1.3</dd></div>
           <div class="about-row"><dt><span data-bk-ja>本体ライセンス</span><span data-bk-en>App license</span></dt><dd>MIT License</dd></div>
-          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2027-01-01 07:03 UTC</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd>2027-01-01 07:06 UTC</dd></div>
         </dl>
         <details class="license-details" data-bk-license>
           <summary><span data-bk-ja>ライセンス全文</span><span data-bk-en>Full license text</span></summary>
@@ -386,9 +386,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Archive Explorer" data-version="1.1.3" data-built="2027-01-01 07:03 UTC" data-revision="4bd6184a198246599b95192c0c3d0ea8436af30e" data-variant="">
+        <div data-bk-info data-name="Archive Explorer" data-version="1.1.3" data-built="2027-01-01 07:06 UTC" data-revision="12a4bcd2e41c7baf3c6d7899e6f9252b857491d1" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
-          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-archive-explorer/tree/4bd6184a198246599b95192c0c3d0ea8436af30e" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-archive-explorer/tree/4bd6184a198246599b95192c0c3d0ea8436af30e</a></div>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-archive-explorer/tree/12a4bcd2e41c7baf3c6d7899e6f9252b857491d1" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-archive-explorer/tree/12a4bcd2e41c7baf3c6d7899e6f9252b857491d1</a></div>
           <div class="bk-actions">
             <button type="button" data-bk-copy>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>

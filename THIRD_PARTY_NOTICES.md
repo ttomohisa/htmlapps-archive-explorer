@@ -2,7 +2,7 @@
 
 ## LZMA-JS
 
-Archive Explorer v1.3 embeds the decompression-only build of **LZMA-JS** for LZMA-compressed 7z streams.
+Archive Explorer embeds the decompression-only build of **LZMA-JS** for LZMA-compressed 7z streams.
 
 - Project: LZMA-JS
 - Package: `lzma` 2.3.2

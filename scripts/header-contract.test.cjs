@@ -7,6 +7,23 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.resolve(root, process.env.ARCHIVE_HEADER_SOURCE || 'src/index.template.html'), 'utf8');
 
+test('startup follows the browser locale in auto mode and honors explicit app languages', () => {
+  const setup = source.slice(source.indexOf('  const $ ='), source.indexOf('  const UTF8 ='));
+  for (const [defaultLanguage, language, expected] of [
+    ['auto', 'ja-JP', 'ja'], ['auto', 'ja', 'ja'], ['auto', 'en-US', 'en'], ['auto', 'fr-FR', 'en'],
+    ['ja', 'en-US', 'ja'], ['en', 'ja-JP', 'en'],
+  ]) {
+    const context = { document: { documentElement: { dataset: { defaultLanguage } } }, navigator: { language } };
+    assert.equal(vm.runInNewContext(setup + 'state.lang', context), expected, defaultLanguage + ' / ' + language);
+  }
+});
+
+test('the static Help introduction matches the Japanese translation', () => {
+  const h = harness();
+  const intro = source.match(/<p data-i18n="helpHow">([^<]+)<\/p>/);
+  assert.equal(intro?.[1], h.context.t('helpHow'));
+});
+
 function harness() {
   const node = (dataset = {}) => ({ dataset, textContent: '', attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
   const nodes = { langBtn: node(), helpBtn: node(), searchInput: node(), localBadge: node({ i18n: 'localOnly' }) };

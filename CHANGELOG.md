@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 - 2027-01-01
+
+- Keep encrypted RAR5 files visible when their names are readable. Exclude them from previews, downloads, ZIP exports and extractable counts.
+- Show SVG markup as escaped code with the 4 MiB text preview limit.
+- Honor the configured startup language and localize the export dialog, close buttons, search, type filter and view navigation.
+- Align the static Help introduction, bundled credits and footer documentation with the app.
+
 ## 1.1.2 - 2026-12-27
 
 - Folders and Inspector now have distinct names for assistive technology.
@@ -7,9 +14,6 @@
 ## 1.1.1 - 2026-12-26
 
 - Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text. Pane separators report their current width. Status and pane controls follow language changes.
-
-## Unreleased
-
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 

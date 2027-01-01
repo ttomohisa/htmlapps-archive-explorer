@@ -18,10 +18,11 @@ test('startup follows the browser locale in auto mode and honors explicit app la
   }
 });
 
-test('the static Help introduction matches the Japanese translation', () => {
+test('static Help text matches the Japanese translations', () => {
   const h = harness();
-  const intro = source.match(/<p data-i18n="helpHow">([^<]+)<\/p>/);
-  assert.equal(intro?.[1], h.context.t('helpHow'));
+  const entries = [...source.matchAll(/data-i18n="(help\w+)"[^>]*>([^<]*)</g)];
+  assert.ok(entries.some(([, key]) => key === 'helpHow'));
+  for (const [, key, text] of entries) assert.equal(text, h.context.t(key), key);
 });
 
 function harness() {

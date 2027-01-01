@@ -17,13 +17,17 @@ const impl=[
   segment('function dosDate','const CRC32_TABLE'),
   segment('const CRC32_TABLE','async function parseTarBytes'),
   segment('async function parseTarBytes','function isTar'),
-  segment('function decodeBytes','function readVint'),
-  segment('function staleArchiveError','async function entryData'),
-  segment('function u16','async function saveSelected'),
+  segment('function decodeBytes','function fileDateFromDos'),
+  segment('function readVint','function sevenNum'),
+  segment('function canExtractEntry','function renderCapability'),
+  segment('function staleArchiveError','async function openArchive'),
+  segment('function safeFilename','function triggerDownload'),
+  segment('async function downloadEntry','function manifestRows'),
 ].join('\n');
-const api=new Function('state','setPhase','showToast','t','entryData',
-  impl+'\nreturn {crc32,parseZip,parseTarBytes,findEOCD,safeZipEntryPath,buildStoredZip};'
-)(state,()=>{},()=>{},()=>'',e=>e.getData());
+const createApi=new Function('state','setPhase','showToast','t','triggerDownload',
+  impl+'\nreturn {crc32,parseZip,parseRar,parseTarBytes,findEOCD,safeZipEntryPath,buildStoredZip,canExtractEntry,capabilityInfo,entryData,saveSelected};'
+);
+const api=createApi(state,()=>{},()=>{},key=>key);
 const u16=n=>[n&255,(n>>>8)&255];
 const u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
 const enc=new TextEncoder();
@@ -38,6 +42,26 @@ function storedZip(records,comment=new Uint8Array()){
     centrals.push(...[80,75,1,2,20,0,20,0,0,0,0,0,0,0,0,0,...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(offset),...name]);
   }
   return Uint8Array.from([...locals,...centrals,80,75,5,6,0,0,0,0,...u16(records.length),...u16(records.length),...u32(centrals.length),...u32(locals.length),...u16(comment.length),...comment]);
+}
+function vint(n){
+  const bytes=[];
+  while(n>=128){bytes.push((n&127)|128);n>>>=7}
+  return [...bytes,n];
+}
+function rarBlock(header,data=[]){
+  const bytes=[...vint(header.length),...header];
+  return [...u32(api.crc32(bytes)),...bytes,...data];
+}
+const rarSignature=[0x52,0x61,0x72,0x21,0x1a,0x07,1,0];
+function storedRar(records){
+  // A main-header locator (type 1) is unrelated to file encryption.
+  const main=rarBlock([1,1,3,0,2,1,0]);
+  const files=records.flatMap(({name,data,extra=[]})=>{
+    const path=enc.encode(name),body=enc.encode(data);
+    return rarBlock([2,extra.length?3:2,...(extra.length?vint(extra.length):[]),...vint(body.length),
+      0,...vint(body.length),0,0,1,...vint(path.length),...path,...extra],body);
+  });
+  return fileFrom([...rarSignature,...main,...files,...rarBlock([5,0,0])]);
 }
 function tarEntry(name,flag,data){
   const bytes=new Uint8Array(512),body=Buffer.from(data);
@@ -79,6 +103,65 @@ test('duplicate ZIP paths remain separate entries',async()=>{
   assert.deepEqual(await Promise.all(entries.map(async e=>new TextDecoder().decode(await e.getData()))),['first','second']);
   assert.match(source,/state\.entries=entries\.filter\(e=>e\.path\)\.map\(\(e,i\)=>\(\{\.\.\.e,id:/);
   assert.match(source,/state\.selected\.has\(e\.id\)/);
+});
+test('RAR5 file encryption blocks preview, extraction and ZIP export but keeps the listing',async()=>{
+  const time=[6,3,3,1,0,0,0],encryption=[36,1,0,0,15,...new Uint8Array(32)];
+  const entries=await api.parseRar(storedRar([
+    {name:'secret.txt',data:'ENCRYPTED-BYTES!',extra:[...time,...encryption]},
+    {name:'plain.txt',data:'readable'},
+  ]),1);
+  assert.deepEqual(entries.map(e=>e.path),['secret.txt','plain.txt']);
+  const [secret,plain]=entries;
+  assert.equal(secret.encrypted,true);
+  assert.equal(secret.passwordSupported,false);
+  assert.equal(secret.unsupported,true);
+  assert.equal(api.canExtractEntry(secret),false);
+  const blocked={code:'UNSUPPORTED_ENCRYPTION'};
+  await assert.rejects(secret.getData(),blocked);
+  await assert.rejects(secret.getDataRange(0,4),blocked);
+  await assert.rejects(api.entryData(secret),blocked);
+  await assert.rejects(api.buildStoredZip(entries),blocked);
+  assert.equal(api.canExtractEntry(plain),true);
+  assert.equal(new TextDecoder().decode(await plain.getData()),'readable');
+});
+test('RAR5 counts and selection ZIPs include only extractable files',async()=>{
+  const files=await api.parseRar(storedRar([
+    {name:'a.txt',data:'A'},
+    {name:'secret.txt',data:'ENCRYPTED-BYTES!',extra:[1,1]},
+    {name:'b.txt',data:'B'},
+  ]),1);
+  const entries=files.map((e,id)=>({...e,id}));
+  const selection={generation:1,file:{name:'mixed.rar'},entries,selected:new Set([0,1,2]),selectedFolders:new Set()};
+  let download;
+  const actions=createApi(selection,()=>{},()=>{},key=>key,blob=>{download=blob});
+  assert.deepEqual(actions.capabilityInfo(),{ok:2,total:3,encrypted:1,encryptedUnsupported:1,encryptedSupported:0,unsupported:0});
+  await actions.saveSelected();
+  const zip=Buffer.from(await download.arrayBuffer());
+  assert.equal(zip.includes('ENCRYPTED-BYTES!'),false);
+  const extracted=await api.parseZip(fileFrom(zip),1);
+  assert.deepEqual(extracted.map(e=>e.path),['a.txt','b.txt']);
+});
+test('RAR5 skips time, hash and unknown multi-byte records without interpreting their payloads',async()=>{
+  const time=[6,3,3,1,0,0,0],hash=[34,2,0,...new Uint8Array(32).fill(1)];
+  const unknown=[...vint(130),...vint(129),...new Uint8Array(128).fill(1)];
+  const extra=[...time,...unknown,...hash];
+  const [plain,secret]=await api.parseRar(storedRar([
+    {name:'plain.txt',data:'hello',extra},
+    {name:'secret.txt',data:'hidden',extra:[...extra,1,1]},
+  ]),1);
+  assert.equal(plain.encrypted,false);
+  assert.equal(api.canExtractEntry(plain),true);
+  assert.equal(new TextDecoder().decode(await plain.getDataRange(1,4)),'ell');
+  assert.equal(secret.encrypted,true);
+});
+test('RAR5 rejects invalid extra record lengths and truncated record types',async()=>{
+  for(const extra of [[0],[3,1],[0x80],[1,0x80,1,1]]){
+    await assert.rejects(api.parseRar(storedRar([{name:'bad.txt',data:'data',extra}]),1),/Invalid/);
+  }
+});
+test('RAR5 encrypted headers stop parsing before the encrypted directory',async()=>{
+  const header=rarBlock([4,0,0,0,15,...new Uint8Array(16)]);
+  await assert.rejects(api.parseRar(fileFrom([...rarSignature,...header]),1),{code:'UNSUPPORTED_ENCRYPTION'});
 });
 test('PAX path is applied to the next TAR entry and metadata is hidden',async()=>{
   const pax=paxRecord('path','deep/日本語のファイル名.txt');

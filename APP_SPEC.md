@@ -12,7 +12,7 @@ Primary promise:
 
 - ZIP: Stored (method 0), Deflate (method 8), including traditional ZipCrypto encryption
 - 7z: single-folder / solid LZMA streams
-- RAR5: Stored entries
+- RAR5: Unencrypted stored entries
 - TAR: POSIX, PAX path/size/time metadata, and GNU long-name extensions
 - GZIP
 - TAR.GZ / TGZ
@@ -26,7 +26,7 @@ Known unsupported / partial:
 - Deflate64 and other ZIP methods: metadata only
 - Large ZIP64 edge cases: partial
 - 7z LZMA2, BCJ chains, multiple folders/coders: unsupported
-- RAR4 and compressed RAR5: unsupported
+- RAR4 and RAR5 with encrypted headers are unsupported. When file headers are readable, list encrypted or compressed RAR5 entries and exclude them from preview and extraction.
 - CAB MSZIP/LZX and compressed LZH methods: unsupported
 - TAR symlink/hardlink entries: visible, but not extractable
 
@@ -62,7 +62,7 @@ Smartphone:
 - selecting a file switches the Explorer area to Inspector
 - Back returns to the list
 - bottom bar provides Explorer / Analysis / Notes / Save
-- at the existing 720px phone breakpoint, hide the informational page footer while keeping the bottom navigation and its workspace clearance; wider screens retain the footer
+- at 720 CSS pixels or less, show the bottom navigation and keep the workspace clear of it. The informational footer is hidden at 820 CSS pixels or less.
 
 ## Search / navigation
 
@@ -148,6 +148,7 @@ Limits:
 - visible focus
 - reduced-motion support
 - Japanese / English in one HTML
+- The build embeds `defaultLanguage` from `app.config.json`. With `auto`, Japanese browser locales start in Japanese and all other locales start in English. Explicit `ja` or `en` overrides the browser at startup. The language button remains available in all modes.
 - The language button shows the target as EN / JA, with a localized action label and tooltip.
 - Show the current version from `app.config.json` as `vMAJOR.MINOR.PATCH` in the desktop footer. Keep it available in Help at every width.
 - The privacy badge reads 完全ローカル処理 / Fully local processing.

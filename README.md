@@ -83,7 +83,7 @@ Traditional ZipCrypto ZIP entries can be listed without a password. A password d
 
 A successfully verified password is kept only in JavaScript memory for the currently open archive. It is cleared when the archive is replaced or closed and is never written to LocalStorage, SessionStorage, IndexedDB, or an exported manifest.
 
-AES-encrypted ZIP files and encrypted 7z/RAR extraction are not supported in v1.0.0.
+AES-encrypted ZIP files and encrypted 7z/RAR entries cannot be extracted. Encrypted RAR5 entries remain visible when their headers are readable.
 
 ### Keyboard shortcuts
 
@@ -195,3 +195,7 @@ Tab reaches the visible file picker once per action. Status messages stay clear 
 ## v1.1.2
 
 Folders and Inspector now have distinct names for assistive technology.
+
+## v1.1.3
+
+SVG previews show the markup as text. The app starts in Japanese for Japanese browser locales and English otherwise. Use the header button to switch languages. The export dialog and screen reader labels follow your choice.

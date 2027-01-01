@@ -23,6 +23,7 @@ $cfg = Read-InfoFile 'app.config.json' | ConvertFrom-Json
 $settings = Read-InfoFile 'src/app-info.json' | ConvertFrom-Json
 $version = [string]$cfg.version
 if (!$version) { throw 'Missing application version' }
+if ($cfg.defaultLanguage -cnotin @('auto', 'ja', 'en')) { throw 'Invalid defaultLanguage in app.config.json' }
 if (!$Timestamp) { $Timestamp = [DateTime]::UtcNow.ToString('o') }
 $utc = [DateTimeOffset]::Parse($Timestamp, [Globalization.CultureInfo]::InvariantCulture).UtcDateTime
 $displayTime = $utc.ToString('yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture) + ' UTC'
@@ -76,6 +77,7 @@ if (!$Template.Contains('<!--BK:VERSION-->') -or !$Template.Contains('data-bk-li
 $values = [ordered]@{
     'NAME' = Encode-Info $cfg.name
     'VERSION' = Encode-Info $version
+    'LANGUAGE' = Encode-Info $cfg.defaultLanguage
     'TIME' = Encode-Info $displayTime
     'LICENSE' = Encode-Info $licenseName
     'CREDIT' = Encode-Info $settings.copyright

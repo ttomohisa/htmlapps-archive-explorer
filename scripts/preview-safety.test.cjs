@@ -10,6 +10,14 @@ const end=source.indexOf('  async function renderInspector(',start);
 assert.ok(start>=0&&end>start,'Missing Hex preview safety predicate');
 const shouldSkipHexPreview=new Function(source.slice(start,end)+';return shouldSkipHexPreview')();
 
+test('SVG follows the escaped code preview path, including uppercase extensions',()=>{
+  const helpers=source.slice(source.indexOf('  function cleanPath('),source.indexOf('  function methodName('));
+  const classify=new Function(helpers+';return classify')();
+  assert.equal(classify('icons/logo.svg'),'code');
+  assert.equal(classify('ICON.SVG'),'code');
+  assert.equal(classify('icon.png'),'image');
+});
+
 test('huge Deflate ZIPs and encrypted ZIPs skip eager Hex decompression',()=>{
   const e={source:'zip',method:8,encrypted:false,size:80*1024*1024,getDataRange:async()=>new Uint8Array()};
   assert.equal(shouldSkipHexPreview(e),true);
